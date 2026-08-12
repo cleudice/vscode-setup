@@ -1,0 +1,18 @@
+# Tema e visual
+github.github-vscode-theme
+pkief.material-icon-theme
+
+# Produtividade / git
+eamodio.gitlens
+usernamehw.errorlens
+gruntfuggly.todo-tree
+donjayamanne.githistory
+
+# .NET
+ms-dotnettools.csdevkit
+ms-dotnettools.csharp
+ms-dotnettools.vscode-dotnet-runtime
+
+# Outros
+github.vscode-github-actions
+yzhang.markdown-all-in-one
