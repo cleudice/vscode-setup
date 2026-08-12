@@ -82,6 +82,17 @@ if (-not $SkipFonts) {
 
     Get-ChildItem $fontsDir -Filter '*.otf' | ForEach-Object {
         $fontFile = $_
+        $destPath = Join-Path $localFontsDir $fontFile.Name
+
+        # Checagem por arquivo, nao por registro: fontes instaladas por outros
+        # meios (ex.: duplo-clique "Instalar") podem usar nomes de chave de
+        # registro que nao seguem o padrao "Familia Estilo (OpenType)", e
+        # tentar sobrescrever um arquivo ja carregado pelo Windows falha com
+        # IOException. Se o arquivo ja esta no destino, assume-se instalada.
+        if (Test-Path $destPath) {
+            Write-Info "$($fontFile.Name) ja instalada, pulando."
+            return
+        }
 
         # Nome da familia via GDI+ (mesma coisa que o Windows usa)
         $collection = New-Object System.Drawing.Text.PrivateFontCollection
@@ -101,13 +112,6 @@ if (-not $SkipFonts) {
             "$familyName $style (OpenType)"
         }
 
-        $existing = (Get-ItemProperty -Path $regKey -Name $regValueName -ErrorAction SilentlyContinue).$regValueName
-        if ($existing) {
-            Write-Info "$familyName $style ja instalada, pulando."
-            return
-        }
-
-        $destPath = Join-Path $localFontsDir $fontFile.Name
         Copy-Item $fontFile.FullName $destPath -Force
         New-ItemProperty -Path $regKey -Name $regValueName -Value $destPath -PropertyType String -Force | Out-Null
         Write-Info "Instalada: $familyName $style"
