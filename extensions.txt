@@ -1,18 +1,33 @@
 # Tema e visual
 github.github-vscode-theme
 pkief.material-icon-theme
+pkief.material-product-icons
+subframe7536.custom-ui-style
 
 # Produtividade / git
 eamodio.gitlens
 usernamehw.errorlens
 gruntfuggly.todo-tree
 donjayamanne.githistory
+editorconfig.editorconfig
+anthropic.claude-code
+
+# Formatacao / linguagens web
+dbaeumer.vscode-eslint
+esbenp.prettier-vscode
 
 # .NET
 ms-dotnettools.csdevkit
 ms-dotnettools.csharp
 ms-dotnettools.vscode-dotnet-runtime
 
+# Flutter / Dart
+dart-code.dart-code
+dart-code.flutter
+
 # Outros
 github.vscode-github-actions
 yzhang.markdown-all-in-one
+mechatroner.rainbow-csv
+repreng.csv
+pomdtr.excalidraw-editor

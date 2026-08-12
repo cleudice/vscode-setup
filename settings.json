@@ -27,20 +27,50 @@
     // --- Performance ---
     "telemetry.telemetryLevel": "off",
     "workbench.enableExperiments": false,
+    "search.followSymlinks": false,
+    "files.exclude": {
+        "**/bin": true,
+        "**/obj": true,
+        "**/node_modules": true,
+        "**/.dart_tool": true
+    },
     "files.watcherExclude": {
         "**/bin/**": true,
         "**/obj/**": true,
         "**/node_modules/**": true,
+        "**/.dart_tool/**": true,
         "**/.git/objects/**": true,
         "**/.git/subtree-cache/**": true,
         "**/dist/**": true,
-        "**/build/**": true
+        "**/build/**": true,
+        "**/coverage/**": true,
+        "**/.next/**": true
     },
     "search.exclude": {
         "**/bin": true,
         "**/obj": true,
         "**/node_modules": true,
+        "**/.dart_tool": true,
         "**/dist": true,
-        "**/build": true
-    }
+        "**/build": true,
+        "**/coverage": true,
+        "**/.next": true
+    },
+
+    // --- Flutter / Dart ---
+    "[dart]": {
+        "editor.formatOnType": true,
+        "editor.rulers": [80],
+        "editor.selectionHighlight": false,
+        "editor.tabCompletion": "onlySnippets",
+        "editor.wordBasedSuggestions": "off"
+    },
+
+    // --- Web (JS/TS/JSON) ---
+    "[javascript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+    "[typescript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+    "[javascriptreact]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+    "[typescriptreact]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+    "[json]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+    "[jsonc]": { "editor.defaultFormatter": "esbenp.prettier-vscode" }
 }

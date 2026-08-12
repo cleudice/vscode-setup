@@ -1,0 +1,45 @@
+{
+  "StatelessWidget": {
+    "prefix": "stless",
+    "description": "Cria um StatelessWidget",
+    "body": [
+      "class ${1:MyWidget} extends StatelessWidget {",
+      "  const ${1:MyWidget}({super.key});",
+      "",
+      "  @override",
+      "  Widget build(BuildContext context) {",
+      "    return ${2:Container()};",
+      "  }",
+      "}"
+    ]
+  },
+  "StatefulWidget": {
+    "prefix": "stful",
+    "description": "Cria um StatefulWidget com State",
+    "body": [
+      "class ${1:MyWidget} extends StatefulWidget {",
+      "  const ${1:MyWidget}({super.key});",
+      "",
+      "  @override",
+      "  State<${1:MyWidget}> createState() => _${1:MyWidget}State();",
+      "}",
+      "",
+      "class _${1:MyWidget}State extends State<${1:MyWidget}> {",
+      "  @override",
+      "  Widget build(BuildContext context) {",
+      "    return ${2:Container()};",
+      "  }",
+      "}"
+    ]
+  },
+  "build method": {
+    "prefix": "bld",
+    "description": "Override do método build",
+    "body": [
+      "@override",
+      "Widget build(BuildContext context) {",
+      "  return ${1:Container()};",
+      "}"
+    ]
+  }
+}

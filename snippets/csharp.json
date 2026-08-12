@@ -1,0 +1,39 @@
+{
+  "Class": {
+    "prefix": "cls",
+    "description": "Cria uma classe",
+    "body": [
+      "public class ${1:MyClass}",
+      "{",
+      "    $0",
+      "}"
+    ]
+  },
+  "Property": {
+    "prefix": "prop",
+    "description": "Propriedade auto-implementada",
+    "body": [
+      "public ${1:string} ${2:MyProperty} { get; set; }$0"
+    ]
+  },
+  "Constructor": {
+    "prefix": "ctor",
+    "description": "Construtor",
+    "body": [
+      "public ${1:MyClass}(${2})",
+      "{",
+      "    $0",
+      "}"
+    ]
+  },
+  "Async Method": {
+    "prefix": "asyncm",
+    "description": "Método assíncrono retornando Task",
+    "body": [
+      "public async Task${1:<${2:TResult}>} ${3:MethodName}(${4})",
+      "{",
+      "    $0",
+      "}"
+    ]
+  }
+}

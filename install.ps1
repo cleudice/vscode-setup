@@ -42,20 +42,29 @@ Get-Content "$RepoRoot\extensions.txt" | ForEach-Object {
     code --install-extension $id --force | Out-Null
 }
 
-# ── 2. settings.json ────────────────────────────────────────────────────
-Write-Step "settings.json"
+# ── 2. settings.json / keybindings.json ─────────────────────────────────
+Write-Step "settings.json e keybindings.json"
 $targetDir = "$env:APPDATA\Code\User"
 New-Item -ItemType Directory -Path $targetDir -Force | Out-Null
-$target = Join-Path $targetDir 'settings.json'
 
-if (Test-Path $target) {
-    $backup = "$target.bak"
-    Copy-Item $target $backup -Force
-    Write-Info "Backup salvo em $backup"
+foreach ($file in @('settings.json', 'keybindings.json')) {
+    $target = Join-Path $targetDir $file
+    if (Test-Path $target) {
+        Copy-Item $target "$target.bak" -Force
+        Write-Info "Backup salvo em $target.bak"
+    }
+    Copy-Item "$RepoRoot\$file" $target -Force
+    Write-Info "$file copiado para $target"
 }
 
-Copy-Item "$RepoRoot\settings.json" $target -Force
-Write-Info "settings.json copiado para $target"
+# ── 3. Snippets ──────────────────────────────────────────────────────────
+Write-Step "Snippets"
+$snippetsTarget = Join-Path $targetDir 'snippets'
+New-Item -ItemType Directory -Path $snippetsTarget -Force | Out-Null
+Get-ChildItem "$RepoRoot\snippets" -Filter '*.json' | ForEach-Object {
+    Copy-Item $_.FullName (Join-Path $snippetsTarget $_.Name) -Force
+    Write-Info "snippet $($_.Name) copiado"
+}
 
 # ── fim ──────────────────────────────────────────────────────────────────
 Write-Host ""
