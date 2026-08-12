@@ -1,5 +1,6 @@
 # Tema e visual
-github.github-vscode-theme
+catppuccin.catppuccin-vsc
+catppuccin.catppuccin-vsc-icons
 pkief.material-icon-theme
 pkief.material-product-icons
 subframe7536.custom-ui-style

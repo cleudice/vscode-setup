@@ -1,33 +1,78 @@
 {
-    "git.autofetch": true,
+    // --- Geral / Workbench ---
     "workbench.startupEditor": "none",
+    "workbench.colorTheme": "Catppuccin Mocha",
+    "workbench.iconTheme": "catppuccin-mocha",
+    "workbench.productIconTheme": "material-product-icons",
+    "workbench.statusBar.visible": true,
+    "workbench.layoutControl.enabled": false,
+    "workbench.enableExperiments": false,
+    "explorer.compactFolders": false,
+    "workbench.settings.enableNaturalLanguageSearch": false,
+    "workbench.tree.renderIndentGuides": "none",
+    "workbench.colorCustomizations": {
+        "[Catppuccin Mocha]": {
+            "editor.background": "#181825", // mesmo fundo do side bar (mantle)
+            "editorGutter.background": "#181825", // coluna dos números de linha
+            "editorGroupHeader.tabsBackground": "#181825", // fundo das abas igual ao side bar
+            "tab.activeBackground": "#181825",
+            "tab.inactiveBackground": "#181825",
+            "tab.activeBorderTop": "#00000000",
+            "tab.activeBorder": "#00000000",
+            "titleBar.activeBackground": "#181825",
+            "titleBar.inactiveBackground": "#181825",
+            "titleBar.activeForeground": "#cdd6f4",
+            "titleBar.inactiveForeground": "#6c7086",
+            "titleBar.border": "#00000000"
+        }
+    },
+    "catppuccin.italicComments": true,
+    "chat.titleBar.openInAgentsWindow.enabled": false,
 
-    // --- Visual ---
-    "workbench.colorTheme": "GitHub Dark Default",
-    "workbench.iconTheme": "material-icon-theme",
-    "editor.fontFamily": "'FiraCode Nerd Font Mono', Consolas, 'Courier New', monospace",
-    "editor.fontLigatures": true,
-    "terminal.integrated.fontFamily": "'FiraCode Nerd Font Mono'",
-    "editor.cursorBlinking": "smooth",
-    "editor.cursorSmoothCaretAnimation": "on",
-    "editor.smoothScrolling": true,
-    "workbench.list.smoothScrolling": true,
+    // --- Privacidade / Performance ---
+    "telemetry.telemetryLevel": "off",
+    "search.followSymlinks": false,
+
+    // --- Título / janela ---
+    "window.titleBarStyle": "native",
+    "window.customTitleBarVisibility": "never",
+    "window.menuBarVisibility": "toggle",
+    "window.commandCenter": false,
+    "window.zoomLevel": 1,
+
+    // --- Editor ---
     "editor.minimap.enabled": false,
+    "editor.padding.top": 20,
+    "editor.padding.bottom": 20,
+    "editor.stickyScroll.enabled": false,
+    "editor.guides.indentation": false,
     "editor.guides.bracketPairs": true,
-
-    // --- Produtividade ---
+    "editor.fontFamily": "'DankMono Nerd Font Mono', 'Dank Mono', 'JetBrainsMono Nerd Font Mono', Consolas, monospace",
+    "editor.fontLigatures": true,
+    "editor.lineHeight": 1.8,
+    "editor.fontSize": 16,
+    "editor.cursorSmoothCaretAnimation": "on",
+    "editor.cursorBlinking": "smooth",
+    "editor.smoothScrolling": true,
     "editor.formatOnSave": true,
-    "editor.stickyScroll.enabled": true,
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": "explicit"
+    },
     "editor.linkedEditing": true,
     "editor.suggestSelection": "first",
+    "breadcrumbs.enabled": false,
+    "workbench.list.smoothScrolling": true,
+
+    // --- Terminal ---
+    "terminal.integrated.fontFamily": "'DankMono Nerd Font Mono', 'JetBrainsMono Nerd Font Mono', Consolas, monospace",
+    "terminal.integrated.fontLigatures.enabled": true,
+    "terminal.integrated.cursorBlinking": true,
+    "terminal.integrated.cursorStyle": "line",
+
+    // --- Arquivos ---
     "files.autoSave": "onFocusChange",
     "explorer.confirmDelete": false,
     "explorer.confirmDragAndDrop": false,
-
-    // --- Performance ---
-    "telemetry.telemetryLevel": "off",
-    "workbench.enableExperiments": false,
-    "search.followSymlinks": false,
     "files.exclude": {
         "**/bin": true,
         "**/obj": true,
@@ -57,14 +102,10 @@
         "**/.next": true
     },
 
-    // --- Flutter / Dart ---
-    "[dart]": {
-        "editor.formatOnType": true,
-        "editor.rulers": [80],
-        "editor.selectionHighlight": false,
-        "editor.tabCompletion": "onlySnippets",
-        "editor.wordBasedSuggestions": "off"
-    },
+    // --- Git ---
+    "git.autofetch": true,
+    "git.autofetchPeriod": 300,
+    "git.confirmSync": false,
 
     // --- Web (JS/TS/JSON) ---
     "[javascript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
@@ -72,5 +113,26 @@
     "[javascriptreact]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
     "[typescriptreact]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
     "[json]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
-    "[jsonc]": { "editor.defaultFormatter": "esbenp.prettier-vscode" }
+    "[jsonc]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+
+    // --- C# ---
+    "[csharp]": {
+        "editor.fontFamily": "'DankMono Nerd Font Mono', 'Cascadia Code', 'JetBrainsMono Nerd Font Mono', monospace"
+    },
+
+    // --- Flutter / Dart ---
+    "[dart]": {
+        "editor.fontFamily": "'FiraCode Nerd Font Mono', 'JetBrainsMono Nerd Font Mono', monospace",
+        "editor.formatOnType": true,
+        "editor.rulers": [80],
+        "editor.selectionHighlight": false,
+        "editor.tabCompletion": "onlySnippets",
+        "editor.wordBasedSuggestions": "off"
+    },
+
+    // --- Custom UI Style — sidebar font only (no native setting for this) ---
+    "custom-ui-style.font.sansSerif": "'DankMono Nerd Font Mono', 'JetBrainsMono Nerd Font Mono', monospace",
+    "custom-ui-style.stylesheet": {
+        ".part.sidebar, .part.sidebar *": "font-family: 'DankMono Nerd Font Mono', 'JetBrainsMono Nerd Font Mono', monospace !important; font-size: 16px !important;"
+    }
 }
